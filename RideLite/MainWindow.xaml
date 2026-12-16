@@ -1,0 +1,39 @@
+<Window x:Class="RideLite.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="RideLite  ·  设备验证版" Background="#10161D" Foreground="#EDF5FC" FontFamily="Microsoft YaHei UI" FontSize="14" Width="1050" Height="780" MinWidth="850" MinHeight="620" WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#293746"/><Setter Property="Foreground" Value="#F2F6FA"/><Setter Property="Padding" Value="13,8"/><Setter Property="Margin" Value="3"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Box" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="6"><ContentPresenter HorizontalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.38"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox"><Setter Property="Margin" Value="3"/><Setter Property="Padding" Value="7"/></Style>
+    <Style TargetType="TextBox"><Setter Property="Padding" Value="6"/><Setter Property="Margin" Value="3"/></Style>
+    <Style TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/></Style>
+    <Style x:Key="Metric" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI Semibold"/><Setter Property="FontSize" Value="60"/><Setter Property="HorizontalAlignment" Value="Center"/></Style>
+  </Window.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,18">
+    <DockPanel><TextBlock FontSize="26" FontWeight="Bold">Ride<Run Foreground="#53E5BD">Lite</Run></TextBlock><Button DockPanel.Dock="Right" Click="Folder">记录与诊断目录</Button><TextBlock x:Name="Mode" Foreground="#53E5BD" Margin="18,0"/></DockPanel>
+    <Expander x:Name="Setup" Header="蓝牙设备与课程同步" Foreground="#C6D8E9" Margin="0,10" IsExpanded="True">
+      <StackPanel Margin="0,6,0,0">
+        <WrapPanel><Button Click="Scan">扫描蓝牙</Button><TextBlock Text=" 骑行台 "/><ComboBox x:Name="Trainer" Width="174"/><Button Click="ConnectBike">连接骑行台</Button><TextBlock Text=" 心率带 "/><ComboBox x:Name="Strap" Width="156"/><Button Click="ConnectHeart">连接心率带</Button><Button Click="Simulate">模拟模式</Button></WrapPanel>
+        <WrapPanel><TextBlock Text=" Athlete ID "/><TextBox x:Name="Athlete" Width="115"/><TextBlock Text=" API Key "/><PasswordBox x:Name="Secret" Width="150" Padding="6" Margin="3"/><Button Click="Sync">同步四周课程</Button><TextBlock Foreground="#8CA3B8" Text="  密钥仅本次使用 · 课程本地缓存"/></WrapPanel>
+      </StackPanel>
+    </Expander>
+    <DockPanel Margin="0,4,0,8"><TextBox DockPanel.Dock="Right" x:Name="LocalFtp" Width="74" ToolTip="留空使用平台 FTP"/><TextBlock DockPanel.Dock="Right" Text="  本地 FTP（可留空） "/><ComboBox x:Name="Lessons"/></DockPanel>
+    <Border CornerRadius="12" Background="#19232F" Padding="22,18"><StackPanel>
+      <TextBlock x:Name="Stage" Foreground="#9CB5CB"/>
+      <UniformGrid Columns="3" Margin="0,16,0,14">
+        <StackPanel><TextBlock HorizontalAlignment="Center" Text="功率 · 3 秒平均 / W"/><TextBlock x:Name="Actual" Style="{StaticResource Metric}"/></StackPanel>
+        <StackPanel><TextBlock HorizontalAlignment="Center" Text="ERG 目标 / W"/><TextBlock x:Name="Goal" Foreground="#53E5BD" Style="{StaticResource Metric}"/></StackPanel>
+        <StackPanel><TextBlock HorizontalAlignment="Center" Text="本段剩余"/><TextBlock x:Name="Remaining" Style="{StaticResource Metric}"/></StackPanel>
+      </UniformGrid>
+      <ProgressBar x:Name="Progress" Height="5" Foreground="#53E5BD" Background="#344457" BorderThickness="0"/>
+      <TextBlock x:Name="Metrics" Margin="0,16" FontSize="17" HorizontalAlignment="Center"/>
+      <Canvas x:Name="Chart" Height="64" Background="#131B24" ClipToBounds="True"/>
+      <TextBlock x:Name="Times" Foreground="#B2C6D7" Margin="0,10,0,0"/>
+    </StackPanel></Border>
+    <WrapPanel Margin="0,12,0,0" HorizontalAlignment="Center"><Button Click="Previous">上一段</Button><Button Click="Next">下一段</Button><Button Click="Change" Tag="-5">−5%</Button><Button Click="Change" Tag="-1">−1%</Button><Button x:Name="Scale" Click="Change" Tag="0"/><Button Click="Change" Tag="1">+1%</Button><Button Click="Change" Tag="5">+5%</Button><Button x:Name="Play" Background="#146F60" Click="Toggle" Padding="26,8"/><Button Click="Finish">结束并保存</Button></WrapPanel>
+    <TextBlock x:Name="Status" Margin="4,8" TextWrapping="Wrap" Foreground="#F5C680"/>
+  </StackPanel></ScrollViewer>
+</Window>

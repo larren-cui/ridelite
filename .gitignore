@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+*.local.md
+*.fit
+*.fit.partial
+courses.json
+courses.json.tmp
+*.db*
+*.log
+.env*
+.vs/
+*.user
